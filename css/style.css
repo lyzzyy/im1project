@@ -1,0 +1,582 @@
+
+/* =================================
+   01 – SCHRIFTART ANONYMOUS PRO
+   ================================= */
+
+@font-face {
+    font-family: "Anonymous Pro";
+    src: url("../assets/fonts/AnonymousPro-Regular.ttf")
+    format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Anonymous Pro";
+    src: url("../assets/fonts/AnonymousPro-Bold.ttf")
+    format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Anonymous Pro";
+    src: url("../assets/fonts/AnonymousPro-Italic.ttf")
+    format("truetype");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Anonymous Pro";
+    src: url("../assets/fonts/AnonymousPro-BoldItalic.ttf")
+    format("truetype");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* =================================
+   02 – FARBVARIABLEN LIGHT MODE
+   ================================= */
+
+:root {
+
+    /* Grundfarben */
+
+    --background: #BEB2EB;
+    --text-color: #32264C;
+    --white: #FFFFFF;
+
+
+    /* Gelbtöne aus Figma */
+
+    --yellow-1: #F2ECBF;
+    --yellow-2: #FFFBE0;
+    --yellow-3: #F2ECB6;
+    --yellow-4: #DDD49B;
+
+
+    /* Farbverlauf der Navigationsbuttons */
+
+    --gradient-yellow: linear-gradient(
+            to bottom,
+            var(--yellow-1) 0%,
+            var(--yellow-2) 50%,
+            var(--yellow-3) 75%,
+            var(--yellow-4) 100%
+    );
+
+
+    /* Farbverlauf des Headers */
+
+    --gradient-header: linear-gradient(
+            to bottom,
+            var(--yellow-1),
+            #FFFDF0
+    );
+
+
+    /* Weitere Farben */
+
+    --header-border: #EAF1FF;
+    --status-border: #A59CB9;
+
+}
+
+
+/* =================================
+   03 – ALLGEMEINE EINSTELLUNGEN
+   ================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family: "Anonymous Pro", monospace;
+    font-weight: 400;
+
+    background-color: var(--background);
+    color: var(--text-color);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =================================
+   04 – HEADER
+   ================================= */
+
+.header {
+
+    /* Layout mit CSS Grid */
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+
+    width: 100%;
+    min-height: 90px;
+
+    padding: 0 2%;
+
+
+    /* Design */
+
+    background: var(--gradient-header);
+
+    color: var(--text-color);
+
+    border-bottom: 8px solid var(--header-border);
+
+    box-shadow: 0 3px 0 var(--text-color);
+
+}
+
+
+/* =================================
+   05 – LOGO UND MIKROWELLENSTATUS
+   ================================= */
+
+.status {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    font-size: 14px;
+    white-space: nowrap;
+
+}
+
+
+/* Wellenlogo */
+
+.logo {
+    width: 48px;
+    flex-shrink: 0;
+}
+
+
+/* Statuspunkt */
+
+.status-dot {
+
+    width: 16px;
+    height: 16px;
+
+    background-color: var(--text-color);
+
+    border: 2px solid var(--status-border);
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Statustext */
+
+.status-text {
+    font-size: 14px;
+}
+
+
+/* =================================
+   06 – NAVIGATION
+   ================================= */
+
+.navigation {
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    align-self: end;
+    justify-content: center;
+
+}
+
+
+/* Navigationsbuttons */
+
+.navigation a {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 25px;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    color: var(--text-color);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: var(--gradient-yellow);
+
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+
+    transition: filter 0.2s ease;
+
+}
+
+
+/* Aktuelle Unterseite */
+
+.navigation a.active {
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+}
+
+
+/* Hover-Effekt */
+
+.navigation a:hover {
+
+    filter: brightness(0.96);
+
+}
+
+
+/* Tastaturnavigation */
+
+.navigation a:focus-visible,
+.theme-switch:focus-visible {
+
+    outline: 2px solid var(--text-color);
+    outline-offset: -2px;
+
+}
+
+
+/* =================================
+   07 – LIGHT / DARK MODE BUTTON
+   ================================= */
+
+.theme-switch {
+
+    justify-self: end;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+
+/* Click here */
+
+.switch-text {
+
+    font-size: 14px;
+
+}
+
+
+/* Wechselpfeil */
+
+.switch-arrow {
+
+    font-size: 36px;
+    line-height: 1;
+
+}
+
+
+/* =================================
+   08 – RESPONSIVE: KLEINER DESKTOP
+   ================================= */
+
+@media (max-width: 1200px) {
+
+    .navigation a {
+
+        font-size: 24px;
+        padding: 12px 18px;
+
+    }
+
+}
+
+
+/* =================================
+   09 – RESPONSIVE: TABLET
+   ================================= */
+
+@media (max-width: 900px) {
+
+    .header {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto
+            minmax(0, 1fr);
+
+        gap: 0;
+
+        padding: 0 3%;
+
+    }
+
+
+    /* Navigation */
+
+    .navigation {
+
+        flex-wrap: nowrap;
+
+    }
+
+    .navigation a {
+
+        font-size: 16px;
+        padding: 12px 8px;
+
+    }
+
+
+    /* Linker Bereich */
+
+    .status {
+
+        gap: 8px;
+
+    }
+
+    .logo {
+
+        width: 28px;
+
+    }
+
+    .status-dot {
+
+        width: 10px;
+        height: 10px;
+
+    }
+
+
+    /* Informationstexte ausblenden */
+
+    .status-text,
+    .switch-text {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =================================
+   10 – RESPONSIVE: MOBILE
+   BIS 480 PX
+   ================================= */
+
+@media (max-width: 480px) {
+
+
+    /* Header */
+
+    .header {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto
+            minmax(0, 1fr);
+
+        min-height: 86px;
+
+        padding: 0 3%;
+
+        gap: 0;
+
+        align-items: end;
+
+        border-bottom-width: 5px;
+
+    }
+
+
+    /* Linker Bereich */
+
+    .status {
+
+        height: 28px;
+
+        gap: 6px;
+
+        align-items: center;
+
+    }
+
+    .logo {
+
+        width: 20px;
+
+    }
+
+    .status-dot {
+
+        width: 8px;
+        height: 8px;
+
+        border-width: 1px;
+
+    }
+
+
+    /* Informationstexte ausblenden */
+
+    .status-text,
+    .switch-text {
+
+        display: none;
+
+    }
+
+
+    /* Navigation */
+
+    .navigation {
+
+        display: flex;
+
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: center;
+
+    }
+
+
+    /* Navigationsbuttons */
+
+    .navigation a {
+
+        font-size: 12px;
+        font-weight: 700;
+
+        height: 28px;
+
+        padding: 0 5px;
+
+        white-space: nowrap;
+
+        border-radius: 6px 6px 0 0;
+
+    }
+
+
+    /* Aktuelle Unterseite */
+
+    .navigation a.active {
+
+        text-underline-offset: 2px;
+
+    }
+
+
+    /* Rechter Bereich */
+
+    .theme-switch {
+
+        height: 28px;
+
+        justify-content: center;
+
+    }
+
+    .switch-arrow {
+
+        font-size: 26px;
+
+    }
+
+}
+
+
+/* =================================
+   11 – RESPONSIVE: KLEINE SMARTPHONES
+   ================================= */
+
+@media (max-width: 360px) {
+
+    .header {
+
+        padding: 0 2%;
+
+    }
+
+    .navigation a {
+
+        padding: 0 3px;
+
+    }
+
+    .status {
+
+        gap: 4px;
+
+    }
+
+    .logo {
+
+        width: 18px;
+
+    }
+
+    .status-dot {
+
+        width: 7px;
+        height: 7px;
+
+    }
+
+    .switch-arrow {
+
+        font-size: 22px;
+
+    }
+
+}
