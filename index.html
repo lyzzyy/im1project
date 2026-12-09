@@ -8,9 +8,10 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Microwave Website</title>
+    <title>My Microwave</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 
 </head>
 
@@ -22,34 +23,19 @@
 
 <header class="header">
 
-
     <!-- Linker Bereich: Logo und Status -->
 
-    <div class="status">
+    <p class="turned-off">
 
-        <svg class="logo"
-             viewBox="0 0 48 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.5"
-             aria-hidden="true">
+        <span class="status-icon" aria-hidden="true"></span>
 
-            <path d="M1 5 Q7 -1 13 5 T25 5 T37 5 T47 5"/>
+        <span class="status-indicator" aria-hidden="true"></span>
 
-            <path d="M1 12 Q7 6 13 12 T25 12 T37 12 T47 12"/>
+        <span class="status-label">
+        turned off
+    </span>
 
-            <path d="M1 19 Q7 13 13 19 T25 19 T37 19 T47 19"/>
-
-        </svg>
-
-        <span class="status-dot"></span>
-
-        <span class="status-text">
-                turned off
-            </span>
-
-    </div>
-
+    </p>
 
     <!-- Mittlerer Bereich: Navigation -->
 
@@ -61,15 +47,15 @@
             HOME
         </a>
 
-        <a href="why.html">
+        <a href="WHY.html">
             WHY?
         </a>
 
-        <a href="about.html">
+        <a href="ABOUTME.html">
             ABOUT ME
         </a>
 
-        <a href="contact.html">
+        <a href="CONTACT.html">
             CONTACT ME
         </a>
 
@@ -82,13 +68,11 @@
             type="button"
             aria-label="Change color mode">
 
-            <span class="switch-text">
-                click here
-            </span>
+    <span class="switch-text">
+        click here
+    </span>
 
-        <span class="switch-arrow" aria-hidden="true">
-                ⇄
-            </span>
+        <span class="switch-arrow" aria-hidden="true"></span>
 
     </button>
 

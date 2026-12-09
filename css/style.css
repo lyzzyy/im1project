@@ -1,96 +1,72 @@
 
 /* =================================
-   01 – SCHRIFTART ANONYMOUS PRO
-   ================================= */
+   00 – FONTS
+   =================================
+    eigener kommentar: damit der user die schriftart sieht, auch wenn der User die Schriftart nicht besitzt*/
+
+/* Anonymous Pro – Regular */
 
 @font-face {
+
     font-family: "Anonymous Pro";
-    src: url("../assets/fonts/AnonymousPro-Regular.ttf")
-    format("truetype");
+    src: url("../assets/fonts/AnonymousPro-Regular.ttf");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
+
 }
 
+
+/* Anonymous Pro – Bold */
+
 @font-face {
+
     font-family: "Anonymous Pro";
-    src: url("../assets/fonts/AnonymousPro-Bold.ttf")
-    format("truetype");
+    src: url("../assets/fonts/AnonymousPro-Bold.ttf");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
-}
 
-@font-face {
-    font-family: "Anonymous Pro";
-    src: url("../assets/fonts/AnonymousPro-Italic.ttf")
-    format("truetype");
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Anonymous Pro";
-    src: url("../assets/fonts/AnonymousPro-BoldItalic.ttf")
-    format("truetype");
-    font-weight: 700;
-    font-style: italic;
-    font-display: swap;
 }
 
 
 /* =================================
-   02 – FARBVARIABLEN LIGHT MODE
+   01 – VARIABLES
    ================================= */
 
 :root {
 
-    /* Grundfarben */
+    /* Allgemeine Farben */
 
-    --background: #BEB2EB;
-    --text-color: #32264C;
-    --white: #FFFFFF;
+    --color-white: #FFFFFF;
+    --color-purple: #322859;
+    --color-yellow: #F2ECB6;
+    --color-blue: #B6D0F2;
 
+    /* Header Hintergrund */
 
-    /* Gelbtöne aus Figma */
+    --color-cream: #F9F5DB;
 
-    --yellow-1: #F2ECBF;
-    --yellow-2: #FFFBE0;
-    --yellow-3: #F2ECB6;
-    --yellow-4: #DDD49B;
+    /* Navigation */
 
+    --color-nav-light: #FFFBE0;
+    --color-nav-bottom: #DDD49B;
 
-    /* Farbverlauf der Navigationsbuttons */
+    /* Blauer Header Balken */
 
-    --gradient-yellow: linear-gradient(
-            to bottom,
-            var(--yellow-1) 0%,
-            var(--yellow-2) 50%,
-            var(--yellow-3) 75%,
-            var(--yellow-4) 100%
-    );
+    --color-header-blue-light: #DBE7F9;
+    --color-header-blue-highlight: #EDF3FC;
 
+    /* Dark Mode */
 
-    /* Farbverlauf des Headers */
-
-    --gradient-header: linear-gradient(
-            to bottom,
-            var(--yellow-1),
-            #FFFDF0
-    );
-
-
-    /* Weitere Farben */
-
-    --header-border: #EAF1FF;
-    --status-border: #A59CB9;
-
+    --color-dark: #243640;
+    --color-dark-header-light: #535F66;
+    --color-dark-nav-light: #4E5F68;
 }
 
 
 /* =================================
-   03 – ALLGEMEINE EINSTELLUNGEN
+   02 – GLOBAL SETTINGS
    ================================= */
 
 * {
@@ -98,96 +74,95 @@
 }
 
 body {
+
     margin: 0;
 
     font-family: "Anonymous Pro", monospace;
-    font-weight: 400;
 
-    background-color: var(--background);
-    color: var(--text-color);
-}
+    color: var(--color-purple);
 
-button,
-input,
-textarea,
-select {
-    font-family: inherit;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
 }
 
 
 /* =================================
-   04 – HEADER
+   03 – HEADER
    ================================= */
 
 .header {
 
-    /* Layout mit CSS Grid */
-
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 
-    align-items: center;
+    align-items: end;
 
-    width: 100%;
-    min-height: 90px;
+    position: relative;
 
-    padding: 0 2%;
+    height: 96px;
 
+    padding: 0 32px 12px;
 
-    /* Design */
+    background: linear-gradient(
+            to bottom,
+            var(--color-yellow) 0%,
+            var(--color-cream) 69%,
+            var(--color-white) 100%
+    );
 
-    background: var(--gradient-header);
-
-    color: var(--text-color);
-
-    border-bottom: 8px solid var(--header-border);
-
-    box-shadow: 0 3px 0 var(--text-color);
+    background-size: 100% 84px;
+    background-repeat: no-repeat;
 
 }
 
 
 /* =================================
-   05 – LOGO UND MIKROWELLENSTATUS
+   04 – HEADER – STATUS
    ================================= */
 
-.status {
+.turned-off,
+.heating {
 
     display: flex;
     align-items: center;
+    align-self: center;
+    justify-self: start;
 
-    gap: 14px;
-
-    font-size: 14px;
-    white-space: nowrap;
+    gap: 8px;
+    margin: 0;
 
 }
 
 
-/* Wellenlogo */
+/* Wellensymbol */
 
-.logo {
-    width: 48px;
+.status-icon {
+
+    width: 40px;
+    height: 24px;
+
+    display: block;
     flex-shrink: 0;
+
+    background-color: currentColor;
+
+    mask: url("../assets/illustrations/header_wellen.svg")
+    center / contain no-repeat;
+
 }
 
 
-/* Statuspunkt */
+/* Statuskreis */
 
-.status-dot {
+.status-indicator {
 
-    width: 16px;
-    height: 16px;
+    width: 12px;
+    height: 12px;
 
-    background-color: var(--text-color);
-
-    border: 2px solid var(--status-border);
     border-radius: 50%;
+
+    background-color: currentColor;
+
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
 
     flex-shrink: 0;
 
@@ -196,28 +171,38 @@ img {
 
 /* Statustext */
 
-.status-text {
-    font-size: 14px;
+.status-label {
+
+    font-size: 16px;
+    white-space: nowrap;
+
+}
+
+
+/* Heating – nur WHY-Seite */
+
+.heating .status-indicator {
+
+    animation: heating-blink 2s steps(1) infinite;
+
 }
 
 
 /* =================================
-   06 – NAVIGATION
+   05 – HEADER – NAVIGATION
    ================================= */
 
 .navigation {
 
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
 
-    align-self: end;
     justify-content: center;
+    align-items: stretch;
 
 }
 
 
-/* Navigationsbuttons */
+/* Einzelne Navigationslinks */
 
 .navigation a {
 
@@ -226,28 +211,35 @@ img {
     align-items: center;
     justify-content: center;
 
-    padding: 12px 25px;
+    height: 70px;
+
+    padding: 0 28px;
 
     font-size: 32px;
     font-weight: 700;
 
-    color: var(--text-color);
+    color: inherit;
 
     text-decoration: none;
     white-space: nowrap;
 
-    background: var(--gradient-yellow);
+    background: linear-gradient(
+            to bottom,
+            var(--color-yellow) 0%,
+            var(--color-nav-light) 50%,
+            var(--color-yellow) 75%,
+            var(--color-nav-bottom) 100%
+    );
 
-    border-right: 1px solid rgba(0, 0, 0, 0.06);
-
-    transition: filter 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
 
 }
 
 
-/* Aktuelle Unterseite */
+/* Aktuelle Unterseite und Hover-Effekt */
 
-.navigation a.active {
+.navigation a[aria-current="page"],
+.navigation a:hover {
 
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -259,29 +251,16 @@ img {
 
 .navigation a:hover {
 
-    filter: brightness(0.96);
-
-}
-
-
-/* Tastaturnavigation */
-
-.navigation a:focus-visible,
-.theme-switch:focus-visible {
-
-    outline: 2px solid var(--text-color);
-    outline-offset: -2px;
+    text-decoration: underline;
 
 }
 
 
 /* =================================
-   07 – LIGHT / DARK MODE BUTTON
+   06 – HEADER – THEME SWITCH
    ================================= */
 
 .theme-switch {
-
-    justify-self: end;
 
     display: flex;
     flex-direction: column;
@@ -289,14 +268,18 @@ img {
     align-items: center;
     justify-content: center;
 
-    padding: 0;
+    align-self: center;
+    justify-self: end;
 
-    background: transparent;
+    gap: 4px;
+
+    padding: 4px;
+
+    background: none;
     border: none;
 
-    color: var(--text-color);
-
-    font-size: 14px;
+    font-family: inherit;
+    color: inherit;
 
     cursor: pointer;
 
@@ -307,276 +290,287 @@ img {
 
 .switch-text {
 
-    font-size: 14px;
+    font-size: 16px;
+    white-space: nowrap;
 
 }
 
 
-/* Wechselpfeil */
+/* Doppelpfeil */
 
 .switch-arrow {
 
-    font-size: 36px;
-    line-height: 1;
+    width: 40px;
+    height: 24px;
+
+    display: block;
+
+    background-color: currentColor;
+
+    mask: url("../assets/illustrations/pfeil_header.svg")
+    center / contain no-repeat;
 
 }
 
 
 /* =================================
-   08 – RESPONSIVE: KLEINER DESKTOP
+   07 – HEADER – BORDER
+   ================================= */
+
+.header::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 12px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+            to bottom,
+            var(--color-blue) 0%,
+            var(--color-header-blue-light) 31%,
+            var(--color-header-blue-highlight) 75%,
+            var(--color-header-blue-light) 100%
+    );
+
+    border-top: 1.5px solid var(--color-purple);
+    border-bottom: 2px solid var(--color-purple);
+
+}
+
+
+/* =================================
+   08 – ANIMATION
+   ================================= */
+
+@keyframes heating-blink {
+
+    0% {
+        background-color: green;
+    }
+
+    50% {
+        background-color: red;
+    }
+
+    100% {
+        background-color: green;
+    }
+
+}
+
+
+/* =================================
+   09 – ACCESSIBILITY
+   ================================= */
+
+/* Tastaturbedienung */
+
+.navigation a:focus-visible,
+.theme-switch:focus-visible {
+
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+
+}
+
+
+/* Reduzierte Animation */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .heating .status-indicator {
+
+        animation: none;
+        background-color: green;
+
+    }
+
+}
+
+
+/* =================================
+   10 – RESPONSIVE – INTERMEDIATE
    ================================= */
 
 @media (max-width: 1200px) {
 
+    .header {
+
+        height: 88px;
+        padding: 0 16px 12px;
+        background-size: 100% 76px;
+
+    }
+
     .navigation a {
 
-        font-size: 24px;
-        padding: 12px 18px;
+        height: 58px;
+        font-size: 20px;
+        padding: 0 12px;
 
     }
 
 }
 
 
-/* =================================
-   09 – RESPONSIVE: TABLET
-   ================================= */
-
-@media (max-width: 900px) {
+@media (max-width: 760px) {
 
     .header {
 
-        grid-template-columns:
-            minmax(0, 1fr)
-            auto
-            minmax(0, 1fr);
-
-        gap: 0;
-
-        padding: 0 3%;
-
-    }
-
-
-    /* Navigation */
-
-    .navigation {
-
-        flex-wrap: nowrap;
+        height: 80px;
+        padding: 0 12px 12px;
+        background-size: 100% 68px;
 
     }
 
     .navigation a {
 
-        font-size: 16px;
-        padding: 12px 8px;
+        height: 48px;
+        font-size: 14px;
+        padding: 0 6px;
 
     }
 
-
-    /* Linker Bereich */
-
-    .status {
-
-        gap: 8px;
-
-    }
-
-    .logo {
-
-        width: 28px;
-
-    }
-
-    .status-dot {
-
-        width: 10px;
-        height: 10px;
-
-    }
-
-
-    /* Informationstexte ausblenden */
-
-    .status-text,
-    .switch-text {
-
-        display: none;
-
-    }
-
-}
-
-
-/* =================================
-   10 – RESPONSIVE: MOBILE
-   BIS 480 PX
-   ================================= */
-
-@media (max-width: 480px) {
-
-
-    /* Header */
-
-    .header {
-
-        grid-template-columns:
-            minmax(0, 1fr)
-            auto
-            minmax(0, 1fr);
-
-        min-height: 86px;
-
-        padding: 0 3%;
-
-        gap: 0;
-
-        align-items: end;
-
-        border-bottom-width: 5px;
-
-    }
-
-
-    /* Linker Bereich */
-
-    .status {
-
-        height: 28px;
-
-        gap: 6px;
-
-        align-items: center;
-
-    }
-
-    .logo {
-
-        width: 20px;
-
-    }
-
-    .status-dot {
-
-        width: 8px;
-        height: 8px;
-
-        border-width: 1px;
-
-    }
-
-
-    /* Informationstexte ausblenden */
-
-    .status-text,
-    .switch-text {
-
-        display: none;
-
-    }
-
-
-    /* Navigation */
-
-    .navigation {
-
-        display: flex;
-
-        flex-direction: row;
-        flex-wrap: nowrap;
-
-        justify-content: center;
-
-    }
-
-
-    /* Navigationsbuttons */
-
-    .navigation a {
-
-        font-size: 12px;
-        font-weight: 700;
-
-        height: 28px;
-
-        padding: 0 5px;
-
-        white-space: nowrap;
-
-        border-radius: 6px 6px 0 0;
-
-    }
-
-
-    /* Aktuelle Unterseite */
-
-    .navigation a.active {
-
-        text-underline-offset: 2px;
-
-    }
-
-
-    /* Rechter Bereich */
-
-    .theme-switch {
-
-        height: 28px;
-
-        justify-content: center;
-
-    }
-
-    .switch-arrow {
-
-        font-size: 26px;
-
-    }
-
-}
-
-
-/* =================================
-   11 – RESPONSIVE: KLEINE SMARTPHONES
-   ================================= */
-
-@media (max-width: 360px) {
-
-    .header {
-
-        padding: 0 2%;
-
-    }
-
-    .navigation a {
-
-        padding: 0 3px;
-
-    }
-
-    .status {
+    .turned-off,
+    .heating {
 
         gap: 4px;
 
     }
 
-    .logo {
+    .status-icon {
 
-        width: 18px;
+        width: 20px;
+        height: 12px;
 
     }
 
-    .status-dot {
+    .status-indicator {
 
-        width: 7px;
-        height: 7px;
+        width: 6px;
+        height: 6px;
+
+    }
+
+
+    /* Statustext visuell ausblenden */
+
+    .status-label {
+
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+
+    }
+
+
+    /* Click here ausblenden */
+
+    .switch-text {
+
+        display: none;
 
     }
 
     .switch-arrow {
 
-        font-size: 22px;
+        width: 28px;
+        height: 18px;
 
     }
+
+}
+
+
+/* =================================
+   11 – RESPONSIVE – MOBILE
+   ================================= */
+
+@media (max-width: 480px) {
+
+    .header {
+
+        height: 64px;
+        padding: 0 8px 8px;
+        background-size: 100% 56px;
+
+    }
+
+    .turned-off,
+    .heating,
+    .theme-switch {
+
+        align-self: end;
+        height: 36px;
+
+    }
+
+    .navigation a {
+
+        height: 36px;
+        font-size: 12px;
+        padding: 0 4px;
+
+        border-radius: 5px 5px 0 0;
+
+    }
+
+    .navigation a[aria-current="page"],
+    .navigation a:hover {
+
+        text-underline-offset: 2px;
+
+    }
+
+    .header::after {
+
+        height: 8px;
+
+    }
+
+}
+
+/* =================================
+   12 – DARK MODE
+   ================================= */
+
+/* Header Hintergrund und Schriftfarbe */
+
+body.dark-mode .header {
+
+    color: var(--color-white);
+
+    background-image: linear-gradient(
+            to bottom,
+            var(--color-dark) 0%,
+            var(--color-dark-header-light) 100%
+    );
+
+}
+
+
+/* Navigation */
+
+body.dark-mode .navigation a {
+
+    background-image: linear-gradient(
+            to bottom,
+            var(--color-dark) 0%,
+            var(--color-dark-nav-light) 44%,
+            var(--color-dark) 94%
+    );
 
 }
